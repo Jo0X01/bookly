@@ -1,0 +1,12 @@
+abstract class AppRoutes {
+  static const splashScreen = "/splash-screen";
+
+}
+
+abstract class AppColors {
+  static const mainColor = 0x100B20ff;
+}
+
+abstract class AppImages {
+  static const appLogo = "assets/images/app-logo.png";
+}
