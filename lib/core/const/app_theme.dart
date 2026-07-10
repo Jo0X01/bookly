@@ -1,4 +1,1 @@
-
-class AppTheme {
-  
-}
+class AppTheme {}

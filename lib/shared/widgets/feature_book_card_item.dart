@@ -10,7 +10,7 @@ class FeatureBookCardItem extends StatelessWidget {
     required this.onTap,
     required this.image,
     required this.width,
-    this.canPlay = true
+    this.canPlay = true,
   });
   final double width;
   final bool isFirst;
@@ -24,7 +24,7 @@ class FeatureBookCardItem extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: image,
       // fit: BoxFit.cover,
-      height: isFirst || height == null? height: height! - 20,
+      height: isFirst || height == null ? height : height! - 20,
       width: width,
       errorWidget: (context, url, error) => Container(
         height: height,
@@ -68,7 +68,7 @@ class FeatureBookCardItem extends StatelessWidget {
                   borderRadius: BorderRadius.circular(15),
                 ),
               ),
-              if(canPlay)
+              if (canPlay)
                 Container(
                   margin: EdgeInsets.all(8),
                   padding: EdgeInsets.all(12),
