@@ -1,6 +1,7 @@
 abstract class AppRoutes {
   static const splashScreen = "/splash-screen";
   static const homeScreen = "/home-screen";
+  static const detailsScreen = "/details-screen";
 
 }
 

@@ -1,4 +1,5 @@
 import "package:bookly/core/const/app_strings.dart";
+import "package:bookly/features/details/view/screens/details_screen.dart";
 import "package:bookly/features/home/view/screens/home_screen.dart";
 import "package:bookly/features/splash/view/screens/splash_screen.dart";
 import "package:flutter/material.dart";
@@ -22,6 +23,7 @@ class BooklyApp extends StatelessWidget {
       routes: {
         SplashScreen.routeName: (context) => const SplashScreen(),
         HomeScreen.routeName: (context) => const HomeScreen(),
+        DetailsScreen.routeName: (context) => const DetailsScreen(),
       },
     );
   }

@@ -6,21 +6,26 @@ class FeatureBookCardItem extends StatelessWidget {
   const FeatureBookCardItem({
     super.key,
     this.isFirst = false,
-    required this.height,
+    this.height,
     required this.onTap,
     required this.image,
+    required this.width,
+    this.canPlay = true
   });
+  final double width;
   final bool isFirst;
-  final double height;
+  final double? height;
   final VoidCallback onTap;
   final String image;
+  final bool canPlay;
 
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
       imageUrl: image,
-      fit: BoxFit.cover,
-      width: MediaQuery.of(context).size.width / 2.5,
+      // fit: BoxFit.cover,
+      height: isFirst || height == null? height: height! - 20,
+      width: width,
       errorWidget: (context, url, error) => Container(
         height: height,
         margin: EdgeInsets.symmetric(horizontal: 4),
@@ -58,20 +63,21 @@ class FeatureBookCardItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   image: DecorationImage(
                     image: imageProvider,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.fill,
                   ),
                   borderRadius: BorderRadius.circular(15),
                 ),
               ),
-              Container(
-                margin: EdgeInsets.all(8),
-                padding: EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Color.fromRGBO(255, 255, 255, 0.2),
-                  borderRadius: BorderRadius.circular(50),
+              if(canPlay)
+                Container(
+                  margin: EdgeInsets.all(8),
+                  padding: EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Color.fromRGBO(255, 255, 255, 0.2),
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: Icon(Icons.play_arrow, size: 18),
                 ),
-                child: Icon(Icons.play_arrow, size: 18),
-              ),
             ],
           ),
         ),

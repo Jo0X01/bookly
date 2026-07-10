@@ -1,9 +1,9 @@
 import 'package:bookly/core/const/app_strings.dart';
+import 'package:bookly/features/details/view/screens/details_screen.dart';
 import 'package:bookly/features/home/view/widgets/best_book_card_item.dart';
-import 'package:bookly/features/home/view/widgets/feature_book_card_item.dart';
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:bookly/shared/widgets/feature_book_card_item.dart';
 import 'package:flutter/material.dart';
-import 'package:skeletonizer/skeletonizer.dart';
+import 'package:get/get.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -34,11 +34,11 @@ class HomeScreen extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: 30,
                 itemBuilder: (context, i) => FeatureBookCardItem(
+                  width: MediaQuery.of(context).size.width / 2.5,
                   isFirst: i == 0,
-                  height:
-                      (MediaQuery.of(context).size.height * 0.30) -
-                      (i == 0 ? 0 : 20),
-                  onTap: () {},
+                  onTap: () {
+                    Get.to(DetailsScreen());
+                  },
                   image:
                       'https://cdn.cinematerial.com/p/297x/g6owmtij/young-washington-movie-poster.jpg?v=1773326566',
                 ),
@@ -57,13 +57,16 @@ class HomeScreen extends StatelessWidget {
                 scrollDirection: Axis.vertical,
                 itemCount: 30,
                 itemBuilder: (context, i) => BestBookCardItem(
-                  image: 'https://cdn.cinematerial.com/p/297x/g6owmtij/young-washington-movie-poster.jpg?v=1773326566',
+                  image:
+                      'https://cdn.cinematerial.com/p/297x/g6owmtij/young-washington-movie-poster.jpg?v=1773326566',
                   rate: 4.7,
                   title: 'asdsadsad',
                   auther: 'sadadssaddsa',
                   price: '1.5 \$',
                   views: 2145,
-                  onTap: () {},
+                  onTap: () {
+                    Get.to(DetailsScreen());
+                  },
                 ),
               ),
             ),
