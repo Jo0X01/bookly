@@ -1,25 +1,40 @@
+import "package:bookly/core/const/app_routes.dart";
 import "package:bookly/core/const/app_strings.dart";
-import "package:bookly/features/splash/view/screens/splash_screen.dart";
+import "package:bookly/core/services/service_locator.dart";
+import "package:bookly/features/home/data/repos/home_repo_imp.dart";
+import "package:bookly/features/home/view_model/best_seller_books_cubit/best_seller_books_cubit.dart";
+import "package:bookly/features/home/view_model/feature_books_cubit/feature_books_cubit.dart";
 import "package:flutter/material.dart";
-import "package:get/get.dart";
-
-
-void main(){
+import "package:flutter_bloc/flutter_bloc.dart";
+void main() {
+  setupSingletonRepos();
   runApp(const BooklyApp());
 }
-
 
 class BooklyApp extends StatelessWidget {
   const BooklyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      theme: ThemeData.dark().copyWith(primaryColor: Color(AppColors.mainColor)),
-      initialRoute: AppRoutes.splashScreen,
-      routes: {
-        AppRoutes.splashScreen : (context) => const SplashScreen()
-      },
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              FeatureBooksCubit(getIt.get<HomeRepoImp>())..getFeatureBooks(),
+        ),
+        BlocProvider(
+          create: (context) =>
+              BestSellerBooksStateCubit(getIt.get<HomeRepoImp>())
+                ..getBestSellerBooksState(),
+        )
+      ],
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData.dark().copyWith(
+          primaryColor: Color(AppColors.mainColor),
+        ),
+        routerConfig: appRoutes
+      ),
     );
   }
 }
