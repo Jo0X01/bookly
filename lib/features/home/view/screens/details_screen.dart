@@ -4,6 +4,7 @@ import 'package:bookly/features/home/data/models/book_model/book_model.dart';
 import 'package:bookly/features/home/view/widgets/related_books_list_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class DetailsScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class DetailsScreen extends StatelessWidget {
         toolbarHeight: MediaQuery.of(context).size.height * 0.10,
         leadingWidth: (MediaQuery.of(context).size.width * 0.3).clamp(70, 90),
         leading: IconButton(
-          onPressed: Navigator.of(context).pop,
+          onPressed: context.pop,
           icon: Icon(Icons.close, size: 28),
         ),
         actions: [Icon(Icons.shopping_cart, size: 28)],
@@ -125,7 +126,8 @@ class DetailsScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: GestureDetector(
-                        onTap: () => launchPreviewUrl(book.volumeInfo?.previewLink),
+                        onTap: () =>
+                            launchPreviewUrl(book.volumeInfo?.previewLink),
                         child: Container(
                           alignment: Alignment.center,
                           padding: EdgeInsets.symmetric(

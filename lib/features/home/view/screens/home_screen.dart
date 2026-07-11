@@ -2,6 +2,7 @@ import 'package:bookly/core/const/app_strings.dart';
 import 'package:bookly/features/home/view/widgets/best_seller_books_list_view.dart';
 import 'package:bookly/features/home/view/widgets/featured_books_list_view.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,24 +20,25 @@ class HomeScreen extends StatelessWidget {
           padding: const EdgeInsets.only(left: 18),
           child: Image.asset(AppImages.appLogo, fit: BoxFit.contain),
         ),
-        actions: [Icon(Icons.search, size: 28)],
+        actions: [
+          IconButton(
+            icon: Icon(Icons.search, size: 28),
+            onPressed: () => context.push(AppRoutes.searchScreen),
+          ),
+        ],
       ),
       body: Container(
         padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
         child: CustomScrollView(
           slivers: [
-            SliverToBoxAdapter(
-              child: FeatureBooksListView(),
-            ),
+            SliverToBoxAdapter(child: FeatureBooksListView()),
             SliverToBoxAdapter(
               child: Container(
                 margin: EdgeInsets.symmetric(vertical: 10),
                 child: Text("Best Seller"),
               ),
             ),
-            SliverToBoxAdapter(
-              child: BestSellerBooksListView(),
-            ),
+            SliverToBoxAdapter(child: BestSellerBooksListView()),
           ],
         ),
       ),

@@ -2,6 +2,7 @@ abstract class AppRoutes {
   static const splashScreen = "/splash-screen";
   static const homeScreen = "/home-screen";
   static const detailsScreen = "/details-screen";
+  static const searchScreen = "/search-screen";
 }
 
 abstract class AppColors {

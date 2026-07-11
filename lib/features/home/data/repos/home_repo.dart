@@ -5,6 +5,7 @@ import 'package:dartz/dartz.dart';
 abstract class HomeRepo {
   Future<Either<Failure, List<BookModel>>> fetchFeaturedBooks();
   Future<Either<Failure, List<BookModel>>> fetchBestSellerBooks();
+  Future<Either<Failure, List<BookModel>>> searchForBooks({required String keyword});
   Future<Either<Failure, List<BookModel>>> fetchRelateBooks({
     required List<String>? auther,
     required List<String>? category,
