@@ -1,8 +1,7 @@
 import 'package:bookly/core/const/app_strings.dart';
-import 'package:bookly/features/home/view/screens/home_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
 
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
@@ -19,7 +18,7 @@ class SplashScreen extends StatelessWidget {
               onComplete: (controller) {
                 Future.delayed(Duration(seconds: 2), () {
                   if (context.mounted) {
-                    Get.to(HomeScreen());
+                    context.push(AppRoutes.homeScreen);
                   }
                 });
               },

@@ -1,11 +1,15 @@
 import 'package:bookly/core/const/app_strings.dart';
-import 'package:bookly/shared/widgets/feature_book_card_item.dart';
+import 'package:bookly/core/utils/functions/url_launcher.dart';
+import 'package:bookly/features/home/data/models/book_model/book_model.dart';
+import 'package:bookly/features/home/view/widgets/related_books_list_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class DetailsScreen extends StatelessWidget {
-  const DetailsScreen({super.key});
+  const DetailsScreen({super.key, required this.book});
+
+  final BookModel book;
 
   static const String routeName = AppRoutes.detailsScreen;
 
@@ -24,14 +28,13 @@ class DetailsScreen extends StatelessWidget {
         actions: [Icon(Icons.shopping_cart, size: 28)],
       ),
       body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           CachedNetworkImage(
-            imageUrl:
-                'https://cdn.cinematerial.com/p/297x/g6owmtij/young-washington-movie-poster.jpg?v=1773326566',
-            fit: BoxFit.cover,
-            width: MediaQuery.of(context).size.width * 0.6,
-            height: MediaQuery.of(context).size.height * 0.40,
+            imageUrl: book.volumeInfo?.imageLinks?.thumbnail ?? "unknown",
+            fit: BoxFit.fill,
+            width: MediaQuery.of(context).size.width * 0.4,
+            height: MediaQuery.of(context).size.height * 0.30,
             errorWidget: (context, url, error) => Container(
               margin: EdgeInsets.symmetric(horizontal: 4),
               decoration: BoxDecoration(
@@ -56,44 +59,45 @@ class DetailsScreen extends StatelessWidget {
             ),
             imageBuilder: (context, imageProvider) => Container(
               decoration: BoxDecoration(
-                image: DecorationImage(image: imageProvider, fit: BoxFit.cover),
+                image: DecorationImage(image: imageProvider, fit: BoxFit.fill),
                 borderRadius: BorderRadius.circular(15),
               ),
             ),
           ),
+          // const SizedBox(height: 8,),
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
+            padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Column(
               spacing: 5,
               children: [
                 Text(
-                  "title",
+                  book.volumeInfo?.title ?? "UnKnown Book",
                   softWrap: true,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 20),
                 ),
                 Text(
-                  "auther",
+                  book.volumeInfo?.authors?.join(",") ?? "UnKnown Auther",
                   softWrap: true,
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: TextStyle(fontSize: 14, color: Colors.grey),
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   spacing: 4,
                   children: [
                     Icon(Icons.star_rounded, color: Colors.yellow, size: 18),
-                    Text("rate", style: TextStyle(fontSize: 16)),
+                    Text("0", style: TextStyle(fontSize: 16)),
                     Text(
-                      "(views)",
+                      "(${book.volumeInfo?.pageCount})",
                       style: TextStyle(fontSize: 14, color: Colors.grey),
                     ),
                   ],
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 4),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
@@ -114,28 +118,31 @@ class DetailsScreen extends StatelessWidget {
                           ),
                         ),
                         child: Text(
-                          "19.99 \$",
+                          "Free",
                           style: TextStyle(color: Colors.black, fontSize: 20),
                         ),
                       ),
                     ),
                     Expanded(
-                      child: Container(
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 15,
-                          vertical: 10,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Color(0xffef8262),
-                          borderRadius: BorderRadius.only(
-                            topRight: Radius.circular(15),
-                            bottomRight: Radius.circular(15),
+                      child: GestureDetector(
+                        onTap: () => launchPreviewUrl(book.volumeInfo?.previewLink),
+                        child: Container(
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 15,
+                            vertical: 10,
                           ),
-                        ),
-                        child: Text(
-                          "Free Preview",
-                          style: TextStyle(fontSize: 20),
+                          decoration: BoxDecoration(
+                            color: Color(0xffef8262),
+                            borderRadius: BorderRadius.only(
+                              topRight: Radius.circular(15),
+                              bottomRight: Radius.circular(15),
+                            ),
+                          ),
+                          child: Text(
+                            "Preview",
+                            style: TextStyle(fontSize: 20),
+                          ),
                         ),
                       ),
                     ),
@@ -146,7 +153,7 @@ class DetailsScreen extends StatelessWidget {
           ),
 
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: 10,
@@ -156,21 +163,7 @@ class DetailsScreen extends StatelessWidget {
                   textAlign: TextAlign.left,
                   style: TextStyle(fontSize: 14),
                 ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height * 0.15,
-                  child: ListView.builder(
-                    padding: EdgeInsets.zero,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: 30,
-                    itemBuilder: (context, i) => FeatureBookCardItem(
-                      canPlay: false,
-                      width: MediaQuery.of(context).size.width / 5,
-                      onTap: () {},
-                      image:
-                          'https://cdn.cinematerial.com/p/297x/g6owmtij/young-washington-movie-poster.jpg?v=1773326566',
-                    ),
-                  ),
-                ),
+                RelatedBooksListView(currentBook: book),
               ],
             ),
           ),

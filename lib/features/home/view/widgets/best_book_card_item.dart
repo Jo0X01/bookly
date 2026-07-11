@@ -8,7 +8,7 @@ class BestBookCardItem extends StatelessWidget {
     required this.image,
     required this.rate,
     required this.title,
-    required this.auther,
+    required this.authers,
     required this.price,
     required this.views,
     required this.onTap,
@@ -17,7 +17,7 @@ class BestBookCardItem extends StatelessWidget {
   final String image;
   final double rate;
   final String title;
-  final String auther;
+  final List<String> authers;
   final String price;
   final int views;
   final VoidCallback onTap;
@@ -80,7 +80,7 @@ class BestBookCardItem extends StatelessWidget {
                     style: TextStyle(fontSize: 20),
                   ),
                   Text(
-                    auther,
+                    authers.join(", "),
                     softWrap: true,
                     overflow: TextOverflow.ellipsis,
                     maxLines: 1,

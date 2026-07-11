@@ -1,11 +1,13 @@
+import "package:bookly/core/const/app_routes.dart";
 import "package:bookly/core/const/app_strings.dart";
-import "package:bookly/features/details/view/screens/details_screen.dart";
-import "package:bookly/features/home/view/screens/home_screen.dart";
-import "package:bookly/features/splash/view/screens/splash_screen.dart";
+import "package:bookly/core/services/service_locator.dart";
+import "package:bookly/features/home/data/repos/home_repo_imp.dart";
+import "package:bookly/features/home/view_model/best_seller_books_cubit/best_seller_books_cubit.dart";
+import "package:bookly/features/home/view_model/feature_books_cubit/feature_books_cubit.dart";
 import "package:flutter/material.dart";
-import "package:get/get.dart";
-
+import "package:flutter_bloc/flutter_bloc.dart";
 void main() {
+  setupSingletonRepos();
   runApp(const BooklyApp());
 }
 
@@ -14,17 +16,25 @@ class BooklyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetMaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(
-        primaryColor: Color(AppColors.mainColor),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) =>
+              FeatureBooksCubit(getIt.get<HomeRepoImp>())..getFeatureBooks(),
+        ),
+        BlocProvider(
+          create: (context) =>
+              BestSellerBooksStateCubit(getIt.get<HomeRepoImp>())
+                ..getBestSellerBooksState(),
+        )
+      ],
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData.dark().copyWith(
+          primaryColor: Color(AppColors.mainColor),
+        ),
+        routerConfig: appRoutes
       ),
-      initialRoute: SplashScreen.routeName,
-      routes: {
-        SplashScreen.routeName: (context) => const SplashScreen(),
-        HomeScreen.routeName: (context) => const HomeScreen(),
-        DetailsScreen.routeName: (context) => const DetailsScreen(),
-      },
     );
   }
 }

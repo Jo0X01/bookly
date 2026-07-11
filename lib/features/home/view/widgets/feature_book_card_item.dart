@@ -16,43 +16,42 @@ class FeatureBookCardItem extends StatelessWidget {
   final bool isFirst;
   final double? height;
   final VoidCallback onTap;
-  final String image;
+  final String? image;
   final bool canPlay;
 
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      imageUrl: image,
-      // fit: BoxFit.cover,
-      height: isFirst || height == null ? height : height! - 20,
-      width: width,
-      errorWidget: (context, url, error) => Container(
-        height: height,
-        margin: EdgeInsets.symmetric(horizontal: 4),
-        decoration: BoxDecoration(
-          border: Border.all(color: Colors.white),
-          borderRadius: BorderRadius.circular(20),
+    return GestureDetector(
+      onTap: onTap,
+      child: CachedNetworkImage(
+        imageUrl: image?? "unknown",
+        height: isFirst || height == null ? height : height! - 20,
+        width: width,
+        errorWidget: (context, url, error) => Container(
+          height: height,
+          margin: EdgeInsets.symmetric(horizontal: 4),
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.white),
+            borderRadius: BorderRadius.circular(20),
+          ),
+          child: Center(
+            child: Icon(Icons.broken_image_outlined, color: Colors.red),
+          ),
         ),
-        child: Center(
-          child: Icon(Icons.broken_image_outlined, color: Colors.red),
-        ),
-      ),
-      placeholder: (context, url) => Skeletonizer(
-        enabled: true,
-        child: Skeleton.shade(
-          child: Container(
-            height: height,
-            margin: EdgeInsets.symmetric(horizontal: 4),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(20),
+        placeholder: (context, url) => Skeletonizer(
+          enabled: true,
+          child: Skeleton.shade(
+            child: Container(
+              height: height,
+              margin: EdgeInsets.symmetric(horizontal: 4),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(20),
+              ),
             ),
           ),
         ),
-      ),
-      imageBuilder: (context, imageProvider) => GestureDetector(
-        onTap: onTap,
-        child: Container(
+        imageBuilder: (context, imageProvider) => Container(
           alignment: Alignment.center,
           margin: EdgeInsets.symmetric(horizontal: 4),
           child: Stack(
