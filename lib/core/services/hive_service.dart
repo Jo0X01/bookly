@@ -88,15 +88,6 @@ class HiveService {
 
   Box<T> _box<T>(String? boxName) => Hive.box<T>(boxName ?? boxes[0].name);
 
-  Future<Box<T>> _openBox<T>(String boxName) async {
-    try {
-      return await Hive.openBox<T>(boxName);
-    } catch (e) {
-      await Hive.deleteBoxFromDisk(boxName);
-      return await Hive.openBox<T>(boxName);
-    }
-  }
-
   void _registerAdapters<T>(List<TypeAdapter<T>>? adapters) {
     if (adapters != null) {
       for (final adapter in adapters) {

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:dio/dio.dart';
 
 abstract class Failure {
@@ -65,8 +63,6 @@ class ServerFailure extends Failure {
     } else if (statusCode == 500) {
       return ServerFailure("Server error. Please try again later.");
     } else {
-      log(response.toString());
-      log(statusCode.toString());
       return ServerFailure("Something went wrong. Please try again.");
     }
   }
