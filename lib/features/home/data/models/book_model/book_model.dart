@@ -1,10 +1,11 @@
+import 'package:bookly/features/home/domain/entities/book_entity.dart';
 import 'package:equatable/equatable.dart';
 
 import 'access_info.dart';
 import 'sale_info.dart';
 import 'volume_info.dart';
 
-class BookModel extends Equatable {
+class BookModel extends BookEntity with Equatable {
   final String? kind;
   final String? id;
   final String? etag;
@@ -13,7 +14,7 @@ class BookModel extends Equatable {
   final SaleInfo? saleInfo;
   final AccessInfo? accessInfo;
 
-  const BookModel({
+  BookModel({
     this.kind,
     this.id,
     this.etag,
@@ -21,7 +22,17 @@ class BookModel extends Equatable {
     this.volumeInfo,
     this.saleInfo,
     this.accessInfo,
-  });
+  }) : super(
+         bookId: id,
+         title: volumeInfo?.title,
+         auther: volumeInfo?.authors,
+         category: volumeInfo?.categories,
+         imageUrl: volumeInfo?.imageLinks?.thumbnail,
+         rate: '0.0',
+         previewUrl: volumeInfo?.previewLink,
+         views: 0,
+         price: 0.0,
+       );
 
   factory BookModel.fromJson(Map<String, dynamic> json) => BookModel(
     kind: json['kind'] as String?,

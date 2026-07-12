@@ -1,3 +1,11 @@
+abstract class AppCacheBoxes {
+  static const kFeaturedBox = "kFeaturedBox";
+  static const kNewestBox = "kNewestBox";
+  static const kSearchBox = "kSearchBox";
+  static const kRelatedBox = "kRelatedBox";
+}
+
+
 abstract class AppRoutes {
   static const splashScreen = "/splash-screen";
   static const homeScreen = "/home-screen";

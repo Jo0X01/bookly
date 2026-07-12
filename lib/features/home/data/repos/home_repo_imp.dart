@@ -1,32 +1,29 @@
 import 'package:bookly/core/errors/failures.dart';
-import 'package:bookly/core/services/api_service.dart';
-import 'package:bookly/features/home/data/models/book_model/book_model.dart';
-import 'package:bookly/features/home/data/repos/home_repo.dart';
+import 'package:bookly/features/home/data/data_source/local/home_local_data_source.dart';
+import 'package:bookly/features/home/data/data_source/remote/home_remote_data_source.dart';
+import 'package:bookly/features/home/domain/entities/book_entity.dart';
+import 'package:bookly/features/home/domain/repos/home_repo.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
 
 class HomeRepoImp implements HomeRepo {
-  final ApiService apiService;
+  final HomeRemoteDataSource homeRemoteDataSource;
+  final HomeLocalDataSource homeLocalDataSource;
 
-  HomeRepoImp(this.apiService);
+  HomeRepoImp({
+    required this.homeLocalDataSource,
+    required this.homeRemoteDataSource,
+  });
 
   @override
-  Future<Either<Failure, List<BookModel>>> fetchBestSellerBooks() async {
+  Future<Either<Failure, List<BookEntity>>> fetchNewestBooks() async {
     try {
-      final result = await apiService.get(
-        endpoints: "volumes",
-        queryParameters: {
-          "filtering": "free-ebooks",
-          "q": "fiction",
-          "orderBy": "newest",
-          "maxResults": 15,
-        },
-      );
-      Set<BookModel> models = {};
-      for (var item in result.data["items"]) {
-        models.add(BookModel.fromJson(item));
+      var result = await homeLocalDataSource.fetchNewestBooks();
+      if (result.isEmpty) {
+        result = await homeRemoteDataSource.fetchNewestBooks();
+        await homeLocalDataSource.saveToCacheNewestBooks(result);
       }
-      return right(models.toList());
+      return right(result);
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
@@ -36,22 +33,14 @@ class HomeRepoImp implements HomeRepo {
   }
 
   @override
-  Future<Either<Failure, List<BookModel>>> fetchFeaturedBooks() async {
+  Future<Either<Failure, List<BookEntity>>> fetchFeaturedBooks() async {
     try {
-      final result = await apiService.get(
-        endpoints: "volumes",
-        queryParameters: {
-          "filtering": "free-ebooks",
-          "q": "subject:Programming",
-          "orderBy": "relevance",
-          "maxResults": 30,
-        },
-      );
-      Set<BookModel> models = {};
-      for (var item in result.data["items"]) {
-        models.add(BookModel.fromJson(item));
+      var result = await homeLocalDataSource.fetchFeaturedBooks();
+      if (result.isEmpty) {
+        result = await homeRemoteDataSource.fetchFeaturedBooks();
+        await homeLocalDataSource.saveToCacheFeaturedBooks(result);
       }
-      return right(models.toList());
+      return right(result);
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
@@ -61,26 +50,27 @@ class HomeRepoImp implements HomeRepo {
   }
 
   @override
-  Future<Either<Failure, List<BookModel>>> fetchRelateBooks({
+  Future<Either<Failure, List<BookEntity>>> fetchRelatedBooks({
     required List<String>? auther,
     required List<String>? category,
   }) async {
     try {
-      final result = await apiService.get(
-        endpoints: "volumes",
-        queryParameters: {
-          "filtering": "free-ebooks",
-          "q":
-              'inauthor:"${auther?.join(',')}",subject:"${category?.join(',')}"',
-          "orderBy": "relevance",
-          "maxResults": 30,
-        },
+      var result = await homeLocalDataSource.fetchRelatedBooks(
+        auther: auther,
+        category: category,
       );
-      Set<BookModel> models = {};
-      for (var item in result.data["items"]) {
-        models.add(BookModel.fromJson(item));
+      if (result.isEmpty) {
+        result = await homeRemoteDataSource.fetchRelatedBooks(
+          auther: auther,
+          category: category,
+        );
+        await homeLocalDataSource.saveToCacheRelatedBooks(
+          auther: auther,
+          category: category,
+          books: result,
+        );
       }
-      return right(models.toList());
+      return right(result);
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioError(e));
@@ -90,24 +80,19 @@ class HomeRepoImp implements HomeRepo {
   }
 
   @override
-  Future<Either<Failure, List<BookModel>>> searchForBooks({
+  Future<Either<Failure, List<BookEntity>>> searchForBooks({
     required String keyword,
   }) async {
     try {
-      final result = await apiService.get(
-        endpoints: "volumes",
-        queryParameters: {
-          "filtering": "free-ebooks",
-          "q": keyword,
-          "orderBy": "relevance",
-          "maxResults": 30,
-        },
-      );
-      Set<BookModel> models = {};
-      for (var item in result.data["items"]) {
-        models.add(BookModel.fromJson(item));
+      var result = await homeLocalDataSource.searchForBooks(keyword: keyword);
+      if (result.isEmpty) {
+        result = await homeRemoteDataSource.searchForBooks(keyword: keyword);
+        await homeLocalDataSource.saveToCacheSearchBook(
+          keyword: keyword,
+          books: result,
+        );
       }
-      return right(models.toList());
+      return right(result);
     } catch (e) {
       if (e is DioException) {
         return left(ServerFailure.fromDioError(e));

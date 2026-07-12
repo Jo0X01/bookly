@@ -7,15 +7,15 @@ class ApiService {
 
   ApiService(this._dio);
 
-  Map<String, dynamic> _addApiKey(Map<String, dynamic>? queryParameters){
-    if(queryParameters == null){
-      return {"key":_apiKey};
+  Map<String, dynamic> _addApiKey(Map<String, dynamic>? queryParameters) {
+    if (queryParameters == null) {
+      return {"key": _apiKey};
     }
     queryParameters["key"] = _apiKey;
     return queryParameters;
   }
 
-  Future<Response<dynamic>> get({
+  Future<Map<String, dynamic>> get({
     required String endpoints,
     Map<String, dynamic>? queryParameters,
   }) async {
@@ -23,6 +23,6 @@ class ApiService {
       "$_baseUrl/$endpoints",
       queryParameters: _addApiKey(queryParameters),
     );
-    return response;
+    return response.data;
   }
 }
